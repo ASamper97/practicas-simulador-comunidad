@@ -9,7 +9,7 @@ Una práctica es **un único fichero JSON** en `practicas/`. Describe qué tiene
 | Campo | Obligatorio | Qué es |
 |---|---|---|
 | `formato` | sí | Siempre `1` |
-| `id` | sí | Identificador único: `comunidad-` y minúsculas, números o guiones. Debe coincidir con el nombre del fichero |
+| `id` | sí | Identificador único: `comunidad-` y minúsculas, números o guiones, **41 caracteres como máximo** en total (lo exige la base de datos de partidas). Debe coincidir con el nombre del fichero |
 | `titulo` | sí | Título corto (máx. 70) |
 | `autor.alias` | sí | Tu alias público. **Nunca** tu correo ni tu teléfono |
 | `licencia` | sí | `CC-BY-SA-4.0` |

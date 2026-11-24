@@ -28,7 +28,7 @@ function textosDe(p) {
 export function validar(p, nombreFichero) {
   const e = [];
   if (p.formato !== 1) e.push('formato debe ser 1');
-  if (typeof p.id !== 'string' || !/^comunidad-[a-z0-9-]{3,60}$/.test(p.id)) e.push('id: «comunidad-» y minúsculas, números o guiones');
+  if (typeof p.id !== 'string' || !/^comunidad-[a-z0-9-]{3,31}$/.test(p.id)) e.push('id: «comunidad-» y minúsculas, números o guiones (máx. 41 caracteres en total)');
   if (nombreFichero && p.id && basename(nombreFichero, '.json') !== p.id) e.push('el nombre del fichero debe ser el id');
   if (!texto(p.titulo, 70)) e.push('titulo: obligatorio, máx. 70');
   if (!texto(p.autor?.alias, 40)) e.push('autor.alias: obligatorio, máx. 40');

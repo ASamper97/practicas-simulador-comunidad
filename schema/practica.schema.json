@@ -26,7 +26,7 @@
     },
     "id": {
       "type": "string",
-      "pattern": "^comunidad-[a-z0-9-]{3,60}$"
+      "pattern": "^comunidad-[a-z0-9-]{3,31}$"
     },
     "titulo": {
       "type": "string",
