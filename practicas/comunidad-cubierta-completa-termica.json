@@ -2,7 +2,9 @@
   "formato": 1,
   "id": "comunidad-cubierta-completa-termica",
   "titulo": "Cubierta completa en térmica, con solape",
-  "autor": { "alias": "ALTIUS (ejemplo)" },
+  "autor": {
+    "alias": "ALTIUS (ejemplo)"
+  },
   "licencia": "CC-BY-SA-4.0",
   "curso": "Termografía",
   "escenario": "nave-industrial",
@@ -18,23 +20,42 @@
     "Vuelve y aterriza en la H."
   ],
   "consejo": "Mejor pasadas rectas y regulares que muchas fotos sueltas: el solape es lo que cuenta.",
-  "condiciones": { "viento": { "velocidad": [2, 5], "turbulencia": 0.3 }, "modo": "P", "requiere": ["termica"] },
-  "inicio": { "rumboDeg": 0, "gimbalDeg": -60 },
+  "condiciones": {
+    "viento": {
+      "velocidad": [
+        2,
+        5
+      ],
+      "turbulencia": 0.3
+    },
+    "modo": "P",
+    "requiere": [
+      "termica"
+    ]
+  },
+  "inicio": {
+    "rumboDeg": 0,
+    "gimbalDeg": -60
+  },
   "evaluacion": {
     "tipo": "cobertura",
-    "zona": { "x1": -8, "z1": -8, "x2": 8, "z2": 8 },
-    "alturaFoto": { "min": 15, "max": 40 },
+    "zona": {
+      "x1": -8,
+      "z1": -8,
+      "x2": 8,
+      "z2": 8
+    },
+    "alturaFoto": {
+      "min": 15,
+      "max": 40
+    },
     "inclinacionMaxDeg": -70,
     "textos": {
       "que": "la cubierta",
       "sinFotos": "No has hecho fotos válidas de la cubierta.",
       "pocoSolape": "Hay zonas de la cubierta que solo salen en una foto.",
       "bien": "Cubierta completa con solape."
-    }
-  },
-  "desglose": [
-    { "clave": "cobertura", "texto": "Cubierta con solape", "max": 700 },
-    { "clave": "tiempo", "texto": "Tiempo", "max": 150 },
-    { "clave": "aterrizaje", "texto": "Aterrizaje en la H", "max": 150 }
-  ]
+    },
+    "celdaM": 2
+  }
 }

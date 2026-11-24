@@ -21,7 +21,7 @@ const texto = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.leng
 function textosDe(p) {
   const t = [p.titulo, p.regla, p.habilidad, p.objetivo, p.consejo, p.duracion, ...(p.pasos || []), p.evaluacion?.pista,
     ...Object.values(p.evaluacion?.textos || {}), ...(p.evaluacion?.objetivos || []).map((o) => o.etiqueta),
-    ...(p.desglose || []).map((d) => d.texto), ...(p.normativa?.afirmaciones || []).map((a) => a.texto), p.autor?.alias];
+    ...(p.normativa?.afirmaciones || []).map((a) => a.texto), p.autor?.alias];
   return t.filter((x) => typeof x === 'string');
 }
 
@@ -80,12 +80,8 @@ export function validar(p, nombreFichero) {
     for (const k of ['que', 'sinFotos', 'pocoSolape', 'bien']) if (!texto(ev.textos?.[k], 160)) e.push(`evaluacion.textos.${k}: obligatorio`);
   }
 
-  if (!Array.isArray(p.desglose) || p.desglose.length < 1 || p.desglose.length > 6) e.push('desglose: de 1 a 6 partes');
-  else {
-    if (!p.desglose.every((d) => /^[a-z]{2,20}$/.test(d.clave || '') && texto(d.texto, 80) && Number.isInteger(d.max) && d.max > 0)) e.push('desglose: {clave, texto, max entero}');
-    const suma = p.desglose.reduce((a, d) => a + (d.max || 0), 0);
-    if (suma !== 1000) e.push(`desglose: los max deben sumar 1000 (suman ${suma})`);
-  }
+  if (p.desglose !== undefined) e.push('desglose: ya no se indica; la nota la calcula el simulador según el tipo de evaluación');
+  if (ev?.tipo === 'cobertura' && ev.celdaM !== undefined && !enRango(ev.celdaM, 1, 5)) e.push('evaluacion.celdaM: de 1 a 5 m');
 
   for (const a of p.normativa?.afirmaciones || []) {
     let host = '';
