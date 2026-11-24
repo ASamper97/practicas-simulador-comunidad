@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Práctica de la comunidad para el simulador de ALTIUS (formato 1)",
+  "description": "Esquema orientativo para editores. Las reglas completas (suma del desglose = 1000, uso civil, fuentes oficiales, sin datos personales) las aplica validar.mjs.",
+  "type": "object",
+  "required": ["formato", "id", "titulo", "autor", "licencia", "curso", "escenario", "regla", "habilidad", "objetivo", "pasos", "consejo", "duracion", "limiteS", "evaluacion", "desglose"],
+  "properties": {
+    "formato": { "const": 1 },
+    "id": { "type": "string", "pattern": "^comunidad-[a-z0-9-]{3,60}$" },
+    "titulo": { "type": "string", "maxLength": 70 },
+    "autor": { "type": "object", "required": ["alias"], "properties": { "alias": { "type": "string", "maxLength": 40 } }, "additionalProperties": false },
+    "licencia": { "const": "CC-BY-SA-4.0" },
+    "curso": { "enum": ["Escuela de vuelo", "Cámara y captura", "Inspección", "Obra urbana", "Vuelo en interiores", "Vuelo nocturno", "Termografía", "Inmobiliaria", "Agricultura", "Búsqueda y localización", "Situaciones anómalas"] },
+    "escenario": { "enum": ["nave-industrial"] },
+    "regla": { "type": "string", "maxLength": 160 },
+    "habilidad": { "type": "string", "maxLength": 200 },
+    "objetivo": { "type": "string", "maxLength": 300 },
+    "pasos": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "string", "maxLength": 200 } },
+    "consejo": { "type": "string", "maxLength": 300 },
+    "duracion": { "type": "string", "maxLength": 30 },
+    "limiteS": { "type": "integer", "minimum": 30, "maximum": 900 },
+    "condiciones": {
+      "type": "object",
+      "properties": {
+        "viento": { "type": "object", "properties": { "velocidad": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 12 }, "minItems": 2, "maxItems": 2 }, "turbulencia": { "type": "number", "minimum": 0, "maximum": 1 } } },
+        "noche": { "type": "boolean" },
+        "modo": { "enum": ["P", "ATTI"] },
+        "requiere": { "type": "array", "items": { "const": "termica" } }
+      }
+    },
+    "inicio": { "type": "object", "properties": { "rumboDeg": { "type": "number", "minimum": 0, "maximum": 359 }, "gimbalDeg": { "type": "number", "minimum": -90, "maximum": 0 } } },
+    "evaluacion": { "type": "object", "required": ["tipo"], "properties": { "tipo": { "enum": ["fotos", "cobertura"] } } },
+    "desglose": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "type": "object", "required": ["clave", "texto", "max"], "properties": { "clave": { "type": "string", "pattern": "^[a-z]{2,20}$" }, "texto": { "type": "string", "maxLength": 80 }, "max": { "type": "integer", "minimum": 1 } } } },
+    "normativa": { "type": "object", "properties": { "afirmaciones": { "type": "array", "items": { "type": "object", "required": ["texto", "fuente"], "properties": { "texto": { "type": "string" }, "fuente": { "type": "string", "format": "uri" } } } } } }
+  }
+}

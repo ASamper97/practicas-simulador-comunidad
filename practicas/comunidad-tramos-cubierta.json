@@ -1,0 +1,40 @@
+{
+  "formato": 1,
+  "id": "comunidad-tramos-cubierta",
+  "titulo": "Cinco tramos de una cubierta, foto a foto",
+  "autor": { "alias": "ALTIUS (ejemplo)" },
+  "licencia": "CC-BY-SA-4.0",
+  "curso": "Inspección",
+  "escenario": "nave-industrial",
+  "regla": "Fotografía desde arriba los cinco tramos de la cubierta y vuelve a la H.",
+  "habilidad": "Mantener altura y encuadre constantes al recorrer una cubierta, como en una inspección real.",
+  "duracion": "3 minutos",
+  "limiteS": 180,
+  "objetivo": "Una foto casi cenital de cada tramo, de sur a norte, entre 4 y 14 m por encima de la cubierta.",
+  "pasos": [
+    "Despega y sube por encima de la cubierta antes de acercarte.",
+    "Baja la cámara casi en vertical.",
+    "Recorre los tramos de sur a norte y haz una foto encima de cada uno.",
+    "Vuelve y aterriza en la H."
+  ],
+  "consejo": "Fija la altura antes de empezar las fotos: si la cambias a mitad, las imágenes no se pueden comparar.",
+  "condiciones": { "viento": { "velocidad": [1, 4], "turbulencia": 0.2 }, "modo": "P" },
+  "inicio": { "rumboDeg": 0, "gimbalDeg": -30 },
+  "evaluacion": {
+    "tipo": "fotos",
+    "pista": "foto mirando abajo encima de cada tramo",
+    "objetivos": [
+      { "id": "tramo-1", "etiqueta": "Tramo 1", "punto": { "x": 0, "y": 0.3, "z": -6.4 }, "distMin": 4, "distMax": 14, "inclinacionMaxDeg": -60, "horizontalMax": 3, "alturaMin": 4, "alturaMax": 14, "encuadre": 0.5 },
+      { "id": "tramo-2", "etiqueta": "Tramo 2", "punto": { "x": 0, "y": 0.3, "z": -3.2 }, "distMin": 4, "distMax": 14, "inclinacionMaxDeg": -60, "horizontalMax": 3, "alturaMin": 4, "alturaMax": 14, "encuadre": 0.5 },
+      { "id": "tramo-3", "etiqueta": "Tramo 3", "punto": { "x": 0, "y": 0.3, "z": 0 }, "distMin": 4, "distMax": 14, "inclinacionMaxDeg": -60, "horizontalMax": 3, "alturaMin": 4, "alturaMax": 14, "encuadre": 0.5 },
+      { "id": "tramo-4", "etiqueta": "Tramo 4", "punto": { "x": 0, "y": 0.3, "z": 3.2 }, "distMin": 4, "distMax": 14, "inclinacionMaxDeg": -60, "horizontalMax": 3, "alturaMin": 4, "alturaMax": 14, "encuadre": 0.5 },
+      { "id": "tramo-5", "etiqueta": "Tramo 5", "punto": { "x": 0, "y": 0.3, "z": 6.4 }, "distMin": 4, "distMax": 14, "inclinacionMaxDeg": -60, "horizontalMax": 3, "alturaMin": 4, "alturaMax": 14, "encuadre": 0.5 }
+    ]
+  },
+  "desglose": [
+    { "clave": "fotos", "texto": "Tramos fotografiados", "max": 600 },
+    { "clave": "calidad", "texto": "Encuadre de las fotos", "max": 200 },
+    { "clave": "tiempo", "texto": "Tiempo", "max": 100 },
+    { "clave": "aterrizaje", "texto": "Aterrizaje en la H", "max": 100 }
+  ]
+}
