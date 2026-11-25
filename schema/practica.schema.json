@@ -46,7 +46,7 @@
       "additionalProperties": false
     },
     "licencia": {
-      "const": "CC-BY-SA-4.0"
+      "const": "CC-BY-4.0"
     },
     "curso": {
       "enum": [

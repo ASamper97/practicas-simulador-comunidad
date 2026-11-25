@@ -12,7 +12,7 @@ Una práctica es **un único fichero JSON** en `practicas/`. Describe qué tiene
 | `id` | sí | Identificador único: `comunidad-` y minúsculas, números o guiones, **41 caracteres como máximo** en total (lo exige la base de datos de partidas). Debe coincidir con el nombre del fichero |
 | `titulo` | sí | Título corto (máx. 70) |
 | `autor.alias` | sí | Tu alias público. **Nunca** tu correo ni tu teléfono |
-| `licencia` | sí | `CC-BY-SA-4.0` |
+| `licencia` | sí | `CC-BY-4.0` |
 | `curso` | sí | Uno de los cursos del simulador (ver lista abajo) |
 | `escenario` | sí | Dónde se vuela. En la versión 1, `nave-industrial` |
 | `regla` | sí | La regla en una frase («Fotografía los 5 tramos de la cubierta») |

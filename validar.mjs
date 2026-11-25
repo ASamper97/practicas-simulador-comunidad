@@ -32,7 +32,7 @@ export function validar(p, nombreFichero) {
   if (nombreFichero && p.id && basename(nombreFichero, '.json') !== p.id) e.push('el nombre del fichero debe ser el id');
   if (!texto(p.titulo, 70)) e.push('titulo: obligatorio, máx. 70');
   if (!texto(p.autor?.alias, 40)) e.push('autor.alias: obligatorio, máx. 40');
-  if (p.licencia !== 'CC-BY-SA-4.0') e.push('licencia: CC-BY-SA-4.0');
+  if (p.licencia !== 'CC-BY-4.0') e.push('licencia: CC-BY-4.0');
   if (!CURSOS.includes(p.curso)) e.push(`curso: uno de ${CURSOS.join(', ')}`);
   if (!ESCENARIOS.includes(p.escenario)) e.push(`escenario: uno de ${ESCENARIOS.join(', ')}`);
   for (const [k, max] of [['regla', 160], ['habilidad', 200], ['objetivo', 300], ['consejo', 300], ['duracion', 30]]) if (!texto(p[k], max)) e.push(`${k}: obligatorio, máx. ${max}`);

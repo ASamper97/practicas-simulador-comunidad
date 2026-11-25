@@ -19,7 +19,7 @@ No hace falta programar: una práctica es **un fichero JSON** que describe qué 
 Vendrán más escenarios y lugares reales de España.
 
 ## Licencias
-- **Prácticas** (`practicas/`): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Al proponer una, aceptas publicarla con esta licencia y que ALTIUS la use en su simulador citando tu alias.
+- **Prácticas** (`practicas/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Al proponer una, confirmas que es obra tuya (o que tienes derecho a aportarla), aceptas publicarla con esta licencia y que ALTIUS la use en su simulador, también en sus servicios de pago, citando tu alias. Ver [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Validador y esquema:** MIT (ver [LICENSE](LICENSE)).
 
 ## Importante
